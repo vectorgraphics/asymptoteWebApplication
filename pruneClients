@@ -2,12 +2,16 @@
 if [ ! $# = 1 ]; then echo Usage: "$0 seconds"; exit 1; fi
 
 cd "$(dirname "$0")/clients" || exit 1
-now=`date +%s`
+now=$(date +%s)
 shopt -s nullglob
 for client in * ; do
-    file=$client/ping
-    last=`stat -c %Y $file`
+    file="$client/ping"
+    if [ ! -f "$file" ]; then
+        # No ping file: directory was never properly initialized; remove it
+        rm -r "$client"
+        continue
+    fi
+    last=$(stat -c %Y "$file")
     let diff=now-last
-    if [ "$diff" -gt $1 ]; then rm -r $client; fi
+    if [ "$diff" -gt "$1" ]; then rm -r "$client"; fi
 done
-

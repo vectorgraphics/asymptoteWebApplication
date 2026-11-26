@@ -3,7 +3,7 @@ import { writeFile, appendFile, mkdir } from "fs/promises";
 import { existsSync, unlinkSync } from "fs";
 import { dirname, resolve } from "path";
 import { spawn, execSync } from "child_process";
-import { usrID, usrDirMgr, makeDir, removeDir, dateTime, writePing, FLAGS, isWithinRoot, containedRealPath } from "./serverUtil.mjs";
+import { usrID, usrDirMgr, makeDir, removeDir, dateTime, writePing, FLAGS, isWithinRoot, containedRealPath, isValidId } from "./serverUtil.mjs";
 import express from "express";
 const require = createRequire(import.meta.url);
 const multer = require("multer");
@@ -64,6 +64,10 @@ export function usrConnect(serverDir) {
 // ------------------------------------------------
 export function reqAnalyzer(serverDir) {
   return (req, res, next) => {
+    if (!isValidId(req.body.id)) {
+      res.status(400).send(errResCreator(FLAGS.FAILURE.INVALID_PATH_ERR));
+      return;
+    }
     const reqDest = usrDirMgr(req, serverDir, req.body.id);
     const codeFilename = req.body.workspaceName + "_" + req.body.workspaceId;
     const codeFile = codeFilename + ".asy";

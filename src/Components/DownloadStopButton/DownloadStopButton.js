@@ -42,6 +42,7 @@ const DownloadStopButton = ContainerConstructor(class extends Component {
             style={(noWorkspace || emptyEditor) ? { color: inactiveColor } : { color: activeColor }}
             disabled={(noWorkspace || emptyEditor)}
             onClick={(event) => {
+              if (!this.props.usrID) return;
               downloadBtn.disabled = true;
               const link = document.createElement("a");
               const data = {

@@ -15,6 +15,7 @@ const port = (process.env.ASYMPTOTE_PORT == undefined)? defaultPort: parseInt(pr
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Express Application
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 const app = express();
+app.set('trust proxy', 1);
 // Serving Static html File & Running Major Requests
 // -------------------------------------------------
 app.route("/")

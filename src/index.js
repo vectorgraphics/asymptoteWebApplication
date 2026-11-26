@@ -31,9 +31,10 @@ window.asyWebApplication = {
 const connectionRequest = {
   reqType: "usrConnect"
 };
-const pingRequest = {
-  reqType: "ping"
-};
+const makePingRequest = () => ({
+  reqType: "ping",
+  id: store.getState().usrID
+});
 
 
 window.addEventListener('load', (event) => {
@@ -48,7 +49,7 @@ window.addEventListener('load', (event) => {
       );
       if (responseContent.usrConnectStatus === "UDIC") {
         timeIntervalID = setInterval(() => {
-        fetch('/',{...fetchOptionObj.postJson, body: JSON.stringify(pingRequest)}).then(() => {})
+        fetch('/',{...fetchOptionObj.postJson, body: JSON.stringify(makePingRequest())}).then(() => {})
       }, pingMilliseconds)
     }
   });

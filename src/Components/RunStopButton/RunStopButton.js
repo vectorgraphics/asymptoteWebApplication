@@ -37,6 +37,7 @@ const RunStopButton = ContainerConstructor(class extends Component {
           style={(noWorkspace || emptyEditor) ? { color: inactiveColor } : { color: activeColor }}
           disabled={(noWorkspace || emptyEditor)}
           onClick={(event) => {
+            if (!this.props.usrID) return;
             runBtn.disabled = true;
             const data = {
               reqType: "run",

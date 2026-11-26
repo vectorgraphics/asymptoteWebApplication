@@ -55,6 +55,7 @@ const uAlphabets = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const lAlphabets = "abcdefghijklmnopqrstuvwxyz";
 const digits = "0123456789"
 const nanoid = customAlphabet(digits + lAlphabets + uAlphabets, 4);
+export const isValidId = (id) => /^[a-zA-Z0-9]{4}$/.test(id);
 export function usrID(ip) {
   let count = 0;
   const relativeIPBasedPath = SHA1(ip).toString();
