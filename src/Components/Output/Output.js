@@ -38,9 +38,18 @@ const Output = ContainerConstructor((props) => {
       )
 
     } else {
-      let string = (currentWorkspace.output.isUpdated) ? " " : "";
+      // A run rewrites the same file, so the frame needs a different URL when the
+      // output was updated and the same one otherwise -- a leading space did that
+      // by accident, at the cost of a malformed URL. A query parameter does it
+      // properly, and matters more now that each load is a fresh document: a canvas
+      // keeps one context type for life, so a reused or restored frame can never
+      // become WebGPU.
+      const path = currentWorkspace.output.path;
+      const src = currentWorkspace.output.isUpdated
+        ? path + (path.indexOf("?") === -1 ? "?" : "&") + "asyUpdate=1"
+        : path;
       return (
-        <iframe id="outFrame" className={cssStyle.outputPreview} src={string + currentWorkspace.output.path}
+        <iframe id="outFrame" className={cssStyle.outputPreview} src={src}
           width="100%" height="100%" title="outputFrame" frameBorder="0" />
       )
     }
